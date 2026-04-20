@@ -1,0 +1,31 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+*.swp
+*~
+*.sublime-*
+
+# Claude workspace
+workspace/
+.claude/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Logs
+*.log
+
+# Build outputs (if any)
+bin/
+obj/
+*.exe
+*.dll
+*.pdb

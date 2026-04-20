@@ -1,0 +1,17 @@
+{
+  "skill_name": "solidworks-plugin-dev",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我在做 SolidWorks 的 C# Add-in，想获取当前活动文档，判断它是不是装配体，如果是的话遍历一级组件并打印组件名称。请先给实现方案，再给代码，API 必须基于文档。",
+      "expected_output": "先给实现思路，再基于随 skill 提供的 sw_api_md 文档给出相关对象链路、关键 API 和 C# 示例代码；若文档无法支撑某些细节，需要明确标注文档未覆盖或额外建议。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我这边一个 SolidWorks VBA 宏里获取当前活动模型对象经常是 Nothing，后面调用属性就报错。请先分析排查思路，再给基于文档的 API 检查点和修正示例，文档没写到的内容请单独标出来。",
+      "expected_output": "先分析导致活动模型对象为 Nothing 的常见排查链路，再基于随 skill 提供的 sw_api_md 文档列出对象获取、文档类型判断或调用顺序相关检查点，并给出 VBA 修正示例；文档未覆盖部分必须单独标注。",
+      "files": []
+    }
+  ]
+}
