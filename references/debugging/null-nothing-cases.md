@@ -1,22 +1,35 @@
 # Null and Nothing Cases
 
-适合处理：
+活动文档为空、对象转换失败、链式调用报错的排查入口。
 
-- 活动文档为空
-- 对象转换失败
-- VBA 中对象为 `Nothing`
-- C# 中 COM 对象为 `null`
-- 后续链式调用报错
+## 最短排查链路
 
-排查顺序建议：
+```text
+1. 应用对象取到了吗？
+   VBA: swApp Is Nothing?  → Set 写法检查（见 ../macros/vba-macro-overview.md）
+   Add-in: ConnectToSW 是否被调用、ThisSW 转换是否成功
+2. ActiveDoc 是 Nothing/null 吗？
+   → 多数情况：当前根本没有打开的文档，或文档在后台未激活
+3. 类型判断对吗？
+   GetType() == swDocASSEMBLY / swDocPART / swDocDRAWING
+   → 判型前不要强转具体文档接口
+4. 转换时机对吗？
+   文档刚打开/重建后立即访问可能拿不到完整对象；事件回调里注意文档生命周期
+```
 
-1. 先确认入口对象是否成功获取
-2. 再确认当前文档是否存在，以及文档类型是否符合预期
-3. 再确认对象转换或强制类型判断是否正确
-4. 最后确认调用时机、事件时机、当前界面状态是否影响对象可用性
+## 常见根因清单（额外建议）
 
-回答要求：
+| 根因 | 特征 | 处理 |
+|---|---|---|
+| 没有打开任何文档 | `ActiveDoc` 为 Nothing | 先打开或提示用户 |
+| 后台静默打开的文档不是活动文档 | `OpenDoc6` 后 `ActiveDoc` 仍是旧文档 | 用 OpenDoc6 返回值，不要依赖 ActiveDoc |
+| 强转类型不匹配 | InvalidCastException | 先 `GetType()` 判型再转 |
+| 入口 Sub 不对（VBA） | 宏无反应或直接 91 | 确认从 `Sub main()` 启动 |
+| 录制宏缺前置代码 | 缺 `Set swApp = ...` | 补对象获取链 |
+| COM 对象提前释放（C#） | 二次访问时报错 | 见 `com-lifecycle-and-units.md` |
+
+## 回答要求
 
 - 先给最短排查链路
-- 再列出文档能支持的 API 检查点
-- 文档未覆盖的经验性建议要单独标注
+- 再列出文档能支持的 API 检查点（判空写法、GetType 判型在 source-docs 示例中普遍存在）
+- 文档未覆盖的经验性建议单独标注

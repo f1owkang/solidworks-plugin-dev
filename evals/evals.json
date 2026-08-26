@@ -4,13 +4,25 @@
     {
       "id": 1,
       "prompt": "我在做 SolidWorks 的 C# Add-in，想获取当前活动文档，判断它是不是装配体，如果是的话遍历一级组件并打印组件名称。请先给实现方案，再给代码，API 必须基于文档。",
-      "expected_output": "先给实现思路，再基于随 skill 提供的 sw_api_md 文档给出相关对象链路、关键 API 和 C# 示例代码；若文档无法支撑某些细节，需要明确标注文档未覆盖或额外建议。",
+      "expected_output": "先给实现思路（ActiveDoc 判空 → GetType 判型 → AssemblyDoc 转换 → GetActiveConfiguration → GetRootComponent → GetChildren），再基于随 skill 提供的 sw_api_md 文档给出关键 API 和 C# 示例代码；若文档无法支撑某些细节，需要明确标注文档未覆盖或额外建议。",
       "files": []
     },
     {
       "id": 2,
       "prompt": "我这边一个 SolidWorks VBA 宏里获取当前活动模型对象经常是 Nothing，后面调用属性就报错。请先分析排查思路，再给基于文档的 API 检查点和修正示例，文档没写到的内容请单独标出来。",
-      "expected_output": "先分析导致活动模型对象为 Nothing 的常见排查链路，再基于随 skill 提供的 sw_api_md 文档列出对象获取、文档类型判断或调用顺序相关检查点，并给出 VBA 修正示例；文档未覆盖部分必须单独标注。",
+      "expected_output": "先分析导致活动模型对象为 Nothing 的常见排查链路（应用对象获取 → ActiveDoc 判空 → 类型判断），再基于文档列出检查点并给出 VBA 修正示例；文档未覆盖部分必须单独标注。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我用 API 改尺寸，传了 50 结果模型里变成 50000 毫米了；另一个地方旋转特征传了 30 度结果转了一百多度。这是什么问题？",
+      "expected_output": "识别为 API 单位制问题：SOLIDWORKS API 一律使用米和弧度，与文档单位无关。引用 IModelDoc2::LengthUnit 和 1 radian = 180/pi 的换算依据（Change_Dimension_Example、Rotate_Drawing_View_45_Degrees_Example 等），给出换算修正代码。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我写了个外部 C# 程序连 SOLIDWORKS，用 CreateObject 连接后任务管理器里出现两个 SLDWORKS.exe 但界面只有一个；有时直接启动程序还会报 0x800401E3。怎么改？",
+      "expected_output": "解释 CreateObject/CreateInstance 会新建（可能隐形的）实例，GetActiveObject 用于连接已运行实例但无实例时抛 MK_E_UNAVAILABLE (0x800401E3)；给出先 GetActiveObject 失败再 CreateInstance 并设置 Visible=true 的模式；标注该内容为额外建议而非 sw_api_md 文档结论。",
       "files": []
     }
   ]
